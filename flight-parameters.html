@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Parameters | AeroInsight</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="flight-parameters.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>✈ AEROINSIGHT</h2>
+            <p>FLIGHT DATA ANALYSIS SYSTEM</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="flight-data.html">Flight Data</a>
+            <a href="flight-parameters.html"
+                class="active"
+                aria-current="page">Flight Parameters</a>
+            <a href="limit-monitoring.html">Limit Monitoring</a>
+            <a href="flight-reports.html">Flight Reports</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Flight Parameters</h1>
+                <p>Statistical analysis of recorded flight parameters</p>
+            </div>
+
+            <div class="user-icon" role="img" aria-label="AeroInsight aircraft icon">✈</div>
+
+        </header>
+
+
+        <!-- Flight Summary -->
+
+        <section class="flight-summary">
+
+            <div>
+                <p>SELECTED FLIGHT</p>
+                <h2 id="selectedFlight">--</h2>
+            </div>
+
+            <div>
+                <p>FLIGHT DURATION</p>
+                <h2 id="flightDuration">--</h2>
+            </div>
+
+            <div>
+                <p>TOTAL COLUMNS</p>
+                <h2 id="totalColumns">--</h2>
+            </div>
+
+            <div>
+                <p>DATA SAMPLES</p>
+                <h2 id="totalSamples">--</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Parameter Statistics -->
+
+        <section class="statistics-panel">
+
+            <div class="statistics-header">
+
+                <div>
+                    <h2>Parameter Statistics</h2>
+                    <p>Minimum, maximum and average recorded values</p>
+                </div>
+
+                <span id="parameterCount">0 Parameters</span>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+
+            <div class="statistics-controls">
+
+                <input
+                    type="search"
+                    id="parameterSearch"
+                    placeholder="Search parameter..."
+                    aria-label="Search parameter">
+
+                <select id="categoryFilter"
+                    aria-label="Parameter category">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Statistics Table -->
+
+            <div class="statistics-table-container">
+
+                <table class="statistics-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Sl. No.</th>
+                            <th>Parameter</th>
+                            <th>Category</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                            <th>Average</th>
+                            <th>Unit</th>
+                            <th>Valid Samples</th>
+                            <th>Missing Samples</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="statisticsBody">
+
+                        <tr>
+                            <td colspan="9"
+                                class="empty-message">
+                                No flight data available
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="statistics-note">
+                * Measurement units are provisional.
+                Missing and invalid values are excluded
+                from numerical calculations.
+            </p>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+            AeroInsight | Flight Data Analysis System | v1.0
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="database.js"></script>
+    <script src="flight-parameters.js"></script>
+
+</body>
+
+</html>

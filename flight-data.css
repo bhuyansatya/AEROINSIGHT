@@ -1,0 +1,548 @@
+
+/* ========================================
+   DATASET STATISTICS
+   ======================================== */
+
+.data-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.data-card {
+    background: #111827;
+    border: 1px solid #263449;
+    padding: 18px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.data-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.data-card h2 {
+    color: #38bdf8;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   COMMON DATA PANEL
+   ======================================== */
+
+.data-panel {
+    background: #111827;
+    border: 1px solid #263449;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.parameter-count {
+    color: #38bdf8;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   FLIGHT INFORMATION
+   ======================================== */
+
+.flight-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.flight-details > div {
+    min-width: 0;
+}
+
+.flight-details label {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.flight-details h3 {
+    color: #e2e8f0;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   FLIGHT SAMPLE SELECTION
+   ======================================== */
+
+.sample-description {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.sample-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.sample-information > div {
+    background: #0b1120;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.sample-information label {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.sample-information h2 {
+    color: #38bdf8;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Sample Number Input */
+
+#sampleInput {
+    width: 100%;
+    padding: 8px 10px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+#sampleInput:focus {
+    outline: 1px solid #38bdf8;
+    border-color: #38bdf8;
+}
+
+
+/* Sample Slider */
+
+#sampleSlider {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+#sampleSlider:disabled {
+    cursor: not-allowed;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+
+/* Sample Navigation */
+
+.sample-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+
+/* ========================================
+   COMMON BUTTONS
+   ======================================== */
+
+.sample-controls button,
+.group-buttons button {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sample-controls button:hover:not(:disabled),
+.group-buttons button:hover:not(:disabled) {
+    background: #38bdf8;
+    color: #0b1120;
+    border-color: #38bdf8;
+}
+
+.sample-controls button:disabled,
+.group-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   GROUPED FLIGHT PARAMETERS
+   ======================================== */
+
+.group-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.group-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#groupParameterCount {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* Unit Information */
+
+.unit-note {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+
+/* Parameter Group Grid */
+
+.parameter-group-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+
+/* Individual Parameter Group */
+
+.parameter-group {
+    background: #0b1120;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: border-color 0.2s;
+}
+
+.parameter-group:hover {
+    border-color: #475569;
+}
+
+
+/* Group Heading */
+
+.group-heading {
+    width: 100%;
+    background: #1e293b;
+    border: none;
+    border-bottom: 1px solid #263449;
+
+    padding: 10px 12px;
+    min-height: 48px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.group-heading:hover {
+    background: #293548;
+}
+
+.group-heading:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: -2px;
+}
+
+.group-title {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+/* Expand and Collapse Arrow */
+
+.group-arrow {
+    color: #94a3b8;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+
+/* Group Content */
+
+.group-content {
+    padding: 4px 10px;
+    height: 300px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    min-width: 0;
+
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #0b1120;
+}
+
+.group-content[hidden] {
+    display: none;
+}
+
+
+/* Parameter Column Headings */
+
+.parameter-labels {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.3fr)
+        32px;
+
+    gap: 6px;
+    padding: 7px 10px;
+
+    background: #111827;
+    border-bottom: 1px solid #263449;
+
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.parameter-labels span:nth-child(2),
+.parameter-labels span:nth-child(3) {
+    text-align: right;
+}
+
+.parameter-labels[hidden] {
+    display: none;
+}
+
+
+/* Individual Parameter Row */
+
+.parameter-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.3fr)
+        32px;
+
+    align-items: center;
+
+    gap: 6px;
+    padding: 5px 0;
+
+    min-height: 29px;
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #1e293b;
+}
+
+.parameter-row:last-child {
+    border-bottom: none;
+}
+
+.parameter-row:hover {
+    background: #111827;
+}
+
+
+/* Parameter Name */
+
+.parameter-row span {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* Parameter Value */
+
+.parameter-row strong {
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 500;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Parameter Measurement Unit */
+
+.parameter-unit {
+    color: #38bdf8;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* Empty Dataset Message */
+
+.empty-message {
+    grid-column: 1 / -1;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 25px;
+    text-align: center;
+}
+
+
+/* ========================================
+   PARAMETER GROUP SCROLLBAR
+   ======================================== */
+
+.group-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.group-content::-webkit-scrollbar-track {
+    background: #0b1120;
+}
+
+.group-content::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 5px;
+}
+
+.group-content::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+}
+
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+    .parameter-group-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .data-stats,
+    .flight-details,
+    .parameter-group-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sample-information {
+        grid-template-columns: 1fr;
+    }
+
+    .parameter-group-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .group-toolbar {
+        align-items: flex-start;
+    }
+
+    .data-panel {
+        padding: 15px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .data-stats,
+    .flight-details {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sample-controls button {
+        flex: 1;
+    }
+
+}

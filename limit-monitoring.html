@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Limit Monitoring | AeroInsight</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="limit-monitoring.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>✈ AEROINSIGHT</h2>
+            <p>FLIGHT DATA ANALYSIS SYSTEM</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="flight-data.html">Flight Data</a>
+
+            <a href="flight-parameters.html">
+                Flight Parameters
+            </a>
+
+            <a href="limit-monitoring.html"
+               class="active"
+               aria-current="page">
+                Limit Monitoring
+            </a>
+
+            <a href="flight-reports.html">
+                Flight Reports
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1>Limit Monitoring</h1>
+
+                <p>Monitor recorded flight parameter
+                   limit violations</p>
+            </div>
+
+            <div class="user-icon" role="img" aria-label="AeroInsight aircraft icon">✈</div>
+
+        </header>
+
+        <!-- Limit Violation Panel -->
+        <section class="violation-panel">
+
+            <!-- Panel Header -->
+            <div class="violation-header">
+
+                <div>
+                    <h2>Limit Violation Results</h2>
+
+                    <p>Recorded values outside
+                       predefined limits</p>
+                </div>
+
+                <span id="violationCount"
+                      class="violation-count">
+                    -- Violations
+                </span>
+
+            </div>
+
+            <!-- Flight Information -->
+            <div class="monitoring-flight-info">
+
+                <span>Flight ID:</span>
+
+                <strong id="monitoringFlightId">
+                    --
+                </strong>
+
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="violation-controls">
+
+                <input type="search"
+                       id="violationSearch"
+                       placeholder="Search parameter..."
+                       aria-label="Search parameter">
+
+                <select id="violationFilter"
+                        aria-label="Filter violations">
+
+                    <option value="all">
+                        All Violations
+                    </option>
+
+                    <option value="high">
+                        High Limit
+                    </option>
+
+                    <option value="low">
+                        Low Limit
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Violation Table -->
+            <div class="violation-table-container">
+
+                <table class="violation-table">
+
+                    <thead>
+                        <tr>
+                            <th>Sl. No.</th>
+                            <th>Parameter</th>
+                            <th>Recorded Value</th>
+                            <th>Limit</th>
+                            <th>Exceeded By</th>
+                            <th>Status</th>
+                            <th>Recorded Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="violationBody">
+
+                        <tr>
+                            <td colspan="7"
+                                class="empty-message">
+
+                                No flight data available
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Monitoring Information -->
+            <div class="monitoring-note"
+                 id="monitoringNote">
+
+                Limit monitoring results will appear
+                after flight data is analyzed.
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            AeroInsight | Flight Data Analysis System | v1.0
+
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="database.js"></script>
+    <script src="limit-monitoring.js"></script>
+
+</body>
+
+</html>

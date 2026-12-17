@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Data | AeroInsight</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="flight-data.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>✈ AEROINSIGHT</h2>
+            <p>FLIGHT DATA ANALYSIS SYSTEM</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="flight-data.html" class="active" aria-current="page">Flight Data</a>
+            <a href="flight-parameters.html">Flight Parameters</a>
+            <a href="limit-monitoring.html">Limit Monitoring</a>
+            <a href="flight-reports.html">Flight Reports</a>
+        </nav>
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Flight Data Management</h1>
+                <p>View and manage aircraft flight datasets</p>
+            </div>
+
+            <div class="user-icon" role="img" aria-label="AeroInsight aircraft icon">✈</div>
+
+        </header>
+
+
+        <!-- Dataset Statistics -->
+
+        <section class="data-stats">
+
+            <div class="data-card">
+                <p>Total Samples</p>
+                <h2 id="totalSamples">--</h2>
+            </div>
+
+            <div class="data-card">
+                <p>Total Columns</p>
+                <h2 id="totalColumns">--</h2>
+            </div>
+
+            <div class="data-card">
+                <p>Missing Values</p>
+                <h2 id="missingValues">--</h2>
+            </div>
+
+            <div class="data-card">
+                <p>File Format</p>
+                <h2 id="fileFormat">--</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Flight Information -->
+
+        <section class="data-panel">
+
+            <div class="panel-heading">
+
+                <h2>Flight Information</h2>
+
+                <span class="status" id="datasetStatus">
+                    No Dataset Loaded
+                </span>
+
+            </div>
+
+            <div class="flight-details">
+
+                <div>
+                    <label>Flight ID</label>
+                    <h3 id="flightId">--</h3>
+                </div>
+
+                <div>
+                    <label>File Name</label>
+                    <h3 id="fileName">--</h3>
+                </div>
+
+                <div>
+                    <label>Data Type</label>
+                    <h3 id="dataType">--</h3>
+                </div>
+
+                <div>
+                    <label>Data Status</label>
+                    <h3 id="dataStatus">--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Flight Sample Selection -->
+
+        <section class="data-panel sample-selection">
+
+            <div class="panel-heading">
+                <h2>Flight Sample Selection</h2>
+            </div>
+
+            <p class="sample-description">
+                Select a flight sample to view its recorded
+                parameter values.
+            </p>
+
+            <div class="sample-information">
+
+                <div>
+                    <label>Current Sample</label>
+                    <h2 id="currentSample">-- / --</h2>
+                </div>
+
+                <div>
+                    <label>Recorded Time (GMT)</label>
+                    <h2 id="recordedTime">--:--:--</h2>
+                </div>
+
+                <div>
+
+                    <label for="sampleInput">
+                        Go to Sample
+                    </label>
+
+                    <input type="number"
+                           id="sampleInput"
+                           min="1"
+                           step="1"
+                           placeholder="Sample No."
+                           disabled>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sample Slider -->
+
+            <input type="range"
+                   id="sampleSlider"
+                   min="1"
+                   max="1"
+                   step="1"
+                   value="1"
+                   aria-label="Select flight sample"
+                   disabled>
+
+            <div class="slider-labels">
+                <span>Flight Start</span>
+                <span>Flight End</span>
+            </div>
+
+
+            <!-- Sample Navigation -->
+
+            <div class="sample-controls">
+
+                <button id="firstSample" disabled>
+                    First
+                </button>
+
+                <button id="previousSample" disabled>
+                    Previous
+                </button>
+
+                <button id="nextSample" disabled>
+                    Next
+                </button>
+
+                <button id="lastSample" disabled>
+                    Last
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Grouped Flight Parameters -->
+
+        <section class="data-panel grouped-parameters">
+
+            <div class="panel-heading">
+
+                <h2>Grouped Flight Parameters</h2>
+
+                <span class="parameter-count"
+                      id="selectedSample">
+                    Sample --
+                </span>
+
+            </div>
+
+
+            <!-- Group Controls -->
+
+            <div class="group-toolbar">
+
+                <div class="group-buttons">
+
+                    <button id="expandAll" disabled>
+                        Expand All
+                    </button>
+
+                    <button id="collapseAll" disabled>
+                        Collapse All
+                    </button>
+
+                </div>
+
+                <span id="groupParameterCount">
+                    -- Columns
+                </span>
+
+            </div>
+
+
+            <!-- Measurement Unit Information -->
+
+            <p class="unit-note">
+                * Conventional units pending verification.
+                -- indicates an unavailable unit.
+                1 indicates a dimensionless quantity.
+            </p>
+
+
+            <!-- Dynamic Parameter Groups -->
+
+            <div class="parameter-group-grid"
+                 id="parameterGroups">
+
+                <p class="empty-message">
+                    Upload a flight dataset from the Dashboard
+                    to view recorded parameters.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        
+
+
+        <!-- Footer -->
+
+        <footer>
+            AeroInsight | Flight Data Analysis System | v1.0
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="database.js"></script>
+    <script src="flight-data.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Reports | AeroInsight</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet" href="flight-reports.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>✈ AEROINSIGHT</h2>
+
+            <p>FLIGHT DATA ANALYSIS SYSTEM</p>
+
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="flight-data.html">
+                Flight Data
+            </a>
+
+            <a href="flight-parameters.html">
+                Flight Parameters
+            </a>
+
+            <a href="limit-monitoring.html">
+                Limit Monitoring
+            </a>
+
+            <a href="flight-reports.html"
+               class="active"
+               aria-current="page">
+                Flight Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Flight Reports</h1>
+
+                <p>Generate and download flight summary reports</p>
+
+            </div>
+
+            <div class="user-icon" role="img" aria-label="AeroInsight aircraft icon">✈</div>
+
+        </header>
+
+
+        <!-- Report Panel -->
+
+        <section class="report-panel">
+
+            <div class="report-panel-header">
+
+                <h2>Report Preview</h2>
+
+                <p id="reportStatus">
+                    No flight data available
+                </p>
+
+            </div>
+
+
+            <!-- Printable Report -->
+
+            <div class="report-preview" id="reportPreview">
+
+
+                <!-- Report Title -->
+
+                <div class="report-heading">
+
+                    <h2>FLIGHT SUMMARY REPORT</h2>
+
+                    <p>AeroInsight</p>
+
+                </div>
+
+
+                <!-- Flight Information -->
+
+                <div class="report-section">
+
+                    <h3>1. Flight Information</h3>
+
+                    <table class="report-table">
+
+                        <tbody>
+
+                            <tr>
+                                <td>Flight ID</td>
+                                <td id="reportFlightId">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Flight Date</td>
+                                <td id="reportFlightDate">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Start Time</td>
+                                <td id="reportStartTime">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>End Time</td>
+                                <td id="reportEndTime">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Flight Duration</td>
+                                <td id="reportDuration">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Maximum Altitude</td>
+                                <td id="reportMaxAltitude">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Total Samples</td>
+                                <td id="reportTotalSamples">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Total Parameters</td>
+                                <td id="reportTotalParameters">--</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Data Quality Report -->
+
+                <div class="report-section">
+
+                    <h3>2. Data Quality Report</h3>
+
+                    <table class="report-table">
+
+                        <tbody>
+
+                            <tr>
+                                <td>Total Recorded Values</td>
+                                <td id="reportTotalValues">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Available Values</td>
+                                <td id="reportAvailableValues">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Missing Values</td>
+                                <td id="reportMissingValues">--</td>
+                            </tr>
+
+                            <tr>
+                                <td>Data Completeness</td>
+                                <td id="reportCompleteness">--</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Report Footer -->
+
+                <div class="report-end">
+
+                    <p>End of Report</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Download PDF Button -->
+
+            <div class="report-actions">
+
+                <button type="button"
+                        id="downloadPdf"
+                        class="download-pdf-btn"
+                        disabled>
+
+                    Download PDF
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Application Footer -->
+
+        <footer class="footer">
+
+            AeroInsight | Flight Data Analysis System | v1.0
+
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="database.js"></script>
+
+    <script src="flight-reports.js"></script>
+
+</body>
+
+</html>

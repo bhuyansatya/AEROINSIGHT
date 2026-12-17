@@ -1,0 +1,399 @@
+
+/* ==============================
+   REPORT PANEL
+============================== */
+
+.report-panel {
+    background-color: #111827;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+
+/* ==============================
+   REPORT PANEL HEADER
+============================== */
+
+.report-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.report-panel-header h2 {
+    color: #f1f5f9;
+    font-size: 22px;
+    margin: 0;
+}
+
+.report-panel-header p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ==============================
+   REPORT PREVIEW
+============================== */
+
+.report-preview {
+    background-color: #0b1120;
+    border: 1px solid #263449;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   REPORT HEADING
+============================== */
+
+.report-heading {
+    text-align: center;
+    border-bottom: 1px solid #263449;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.report-heading h2 {
+    color: #38bdf8;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.report-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ==============================
+   REPORT SECTIONS
+============================== */
+
+.report-section {
+    margin-bottom: 30px;
+}
+
+.report-section h3 {
+    color: #38bdf8;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+
+/* ==============================
+   REPORT TABLE
+============================== */
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.report-table td {
+    padding: 14px 16px;
+    border: 1px solid #263449;
+}
+
+
+/* Information Name */
+
+.report-table td:first-child {
+    width: 50%;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+
+/* Information Value */
+
+.report-table td:last-child {
+    color: #e2e8f0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Alternate Row Colors */
+
+.report-table tr:nth-child(even) {
+    background-color: #111827;
+}
+
+
+/* Row Hover */
+
+.report-table tr:hover {
+    background-color: #1e293b;
+}
+
+
+/* ==============================
+   IMPORTANT VALUES
+============================== */
+
+#reportMaxAltitude {
+    color: #38bdf8;
+}
+
+#reportMissingValues {
+    color: #f59e0b;
+}
+
+#reportCompleteness {
+    color: #38bdf8;
+}
+
+
+/* ==============================
+   REPORT END
+============================== */
+
+.report-end {
+    text-align: center;
+    border-top: 1px solid #263449;
+    padding-top: 18px;
+}
+
+.report-end p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==============================
+   REPORT ACTIONS
+============================== */
+
+.report-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+
+/* ==============================
+   DOWNLOAD PDF BUTTON
+============================== */
+
+.download-pdf-btn {
+    background-color: #38bdf8;
+    color: #0b1120;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 35px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.download-pdf-btn:hover:not(:disabled) {
+    background-color: #0ea5e9;
+}
+
+.download-pdf-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .report-panel {
+        padding: 16px;
+    }
+
+    .report-panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .report-preview {
+        padding: 16px;
+    }
+
+    .report-heading h2 {
+        font-size: 20px;
+    }
+
+    .report-table td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .download-pdf-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   PDF / PRINT PAGE SETTINGS
+============================== */
+
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+
+/* ==============================
+   PDF / PRINT DESIGN
+============================== */
+
+@media print {
+
+    /* White Background */
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+
+    /* Hide Unnecessary UI Elements */
+
+    .sidebar,
+    .topbar,
+    .footer,
+    .report-panel-header,
+    .report-actions {
+        display: none !important;
+    }
+
+
+    /* Remove Sidebar Space */
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+
+    /* Remove Outer Panel Design */
+
+    .report-panel {
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+
+    /* Printable Report */
+
+    .report-preview {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+
+    /* Report Heading */
+
+    .report-heading {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .report-heading h2 {
+        color: #000000 !important;
+        font-size: 24px;
+    }
+
+    .report-heading p {
+        color: #444444 !important;
+    }
+
+
+    /* Report Sections */
+
+    .report-section {
+        margin-bottom: 20px;
+        break-inside: avoid;
+    }
+
+    .report-section h3 {
+        color: #000000 !important;
+        font-size: 16px;
+    }
+
+
+    /* Report Table */
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .report-table td {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .report-table tr {
+        break-inside: avoid;
+    }
+
+
+    /* Important Values */
+
+    #reportMaxAltitude,
+    #reportMissingValues,
+    #reportCompleteness {
+        color: #000000 !important;
+    }
+
+
+    /* Report Footer */
+
+    .report-end {
+        border-top: 1px solid #999999;
+        padding-top: 12px;
+    }
+
+    .report-end p {
+        color: #555555 !important;
+    }
+
+}

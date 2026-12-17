@@ -1,0 +1,14 @@
+# Flight data files
+*.csv
+Data/
+
+# VS Code configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary and log files
+*.tmp
+*.log

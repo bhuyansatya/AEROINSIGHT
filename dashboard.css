@@ -1,0 +1,351 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    display: flex;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #111827;
+    padding: 25px 18px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    margin-bottom: 45px;
+}
+
+.logo h2 {
+    color: #38bdf8;
+    font-size: 22px;
+}
+
+.logo p {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 7px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a,
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #1e3a5f;
+    color: #38bdf8;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+}
+
+/* Main Content */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+}
+
+/* Header */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #94a3b8;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.user-icon {
+    background: #1e3a5f;
+    color: #38bdf8;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+/* Welcome Section */
+
+.welcome {
+    background: linear-gradient(110deg, #172554, #164e63);
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+button {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Summary Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #111827;
+    padding: 22px;
+    border: 1px solid #263449;
+    border-radius: 10px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 15px 0;
+    color: #38bdf8;
+}
+
+.stat-card span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Flight Table */
+
+.flight-section {
+    background: #111827;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #263449;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-header a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #263449;
+    font-size: 13px;
+}
+
+th {
+    color: #94a3b8;
+}
+
+td {
+    color: #cbd5e1;
+}
+
+.success {
+    color: #4ade80;
+}
+
+.warning {
+    color: #facc15;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    margin-top: 35px;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+/* Uploaded Flight Information */
+
+.upload-info {
+    background: #131927;
+    border: 1px solid #263244;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.upload-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.upload-header h2 {
+    font-size: 22px;
+    color: #e2e8f0;
+}
+
+#uploadStatus {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.file-name {
+    color: #94a3b8;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+#fileName {
+    color: #e2e8f0;
+    font-weight: bold;
+}
+
+.upload-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.no-data {
+    text-align: center;
+    color: #94a3b8;
+    padding: 30px;
+}
+
+/* Project branding */
+.logo h2 { font-size: 18px; }
+
+
+/* ========================================
+   FLIGHT ACTION BUTTONS
+   ======================================== */
+
+.flight-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Clear Flight Data Button */
+
+.flight-actions .clear-btn {
+    background-color: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Mouse Hover Effect */
+
+.flight-actions .clear-btn:hover:not(:disabled) {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Disabled Button */
+
+.flight-actions .clear-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.topbar .user-icon {width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:24px;flex-shrink:0;}

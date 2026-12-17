@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AeroInsight</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>✈ AEROINSIGHT</h2>
+            <p>FLIGHT DATA ANALYSIS SYSTEM</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+            <a href="flight-data.html">Flight Data</a>
+            <a href="flight-parameters.html">Flight Parameters</a>
+            <a href="limit-monitoring.html">Limit Monitoring</a>
+            <a href="flight-reports.html">Flight Reports</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Flight Dashboard</h1>
+                <p>Flight Data Analysis System</p>
+            </div>
+
+            <div class="user-icon" role="img" aria-label="AeroInsight aircraft icon">✈</div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <div>
+                <h2>Welcome to AeroInsight</h2>
+                <p>
+                    Monitor, analyze and understand
+                    recorded aircraft flight data.
+                </p>
+            </div>
+
+       <div class="flight-actions">
+
+     <input type="file" id="flightFile" accept=".csv" hidden>
+
+     <button type="button"
+        onclick="document.getElementById('flightFile').click()">
+        Upload Flight Data
+     </button>
+
+      <button type="button"
+        id="clearFlightData"
+        class="clear-btn"
+        disabled>
+        Clear Flight Data
+     </button>
+
+     </div>
+        </section>
+
+        <!-- Uploaded Flight Information -->
+<section class="upload-info">
+
+    <div class="upload-header">
+        <h2>Uploaded Flight Information</h2>
+        <span id="uploadStatus">No file uploaded</span>
+    </div>
+
+    <p class="file-name">
+        File Name: <span id="fileName">--</span>
+    </p>
+
+    <div class="upload-stats">
+
+        <div class="stat-card">
+            <p>Total Files</p>
+            <h2 id="totalFiles">--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Columns</p>
+            <h2 id="totalColumns">--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Samples</p>
+            <h2 id="totalSamples">--</h2>
+        </div>
+
+    </div>
+
+</section>
+
+       
+
+        <!-- Footer -->
+        <footer>
+            AeroInsight | Flight Data Analysis System | v1.0
+        </footer>
+
+    </main>
+    <script src="database.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
